@@ -5,7 +5,7 @@ also redistributes the third-party material recorded below, under the terms stat
 
 ## Brand marks — `Tinycast/Assets.xcassets/AIBrand*.imageset`
 
-Thirteen monochrome template SVGs, ~300 B–2 KB each, drawn beside a model's name in the model
+Fourteen monochrome template SVGs, ~300 B–2 KB each, drawn beside a model's name in the model
 picker and the chat header so a route is recognisable at a glance.
 
 Every mark is the trademark of the company it identifies. Tinycast uses them only to name that
@@ -52,3 +52,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+### OrcaRouter — one mark
+
+`orcarouter`, a monochrome template trace of the router's own orca logo. The logo is a trademark of
+OrcaRouter; the trace here is derived from the mark OrcaRouter publishes on its website and is used
+only to name OrcaRouter's models inside Tinycast's own UI. It is not released under any open-source
+icon licence, and anyone redistributing Tinycast should treat the mark as belonging to its owner.
+

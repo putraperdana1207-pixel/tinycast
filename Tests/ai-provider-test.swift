@@ -43,6 +43,7 @@ struct AIProviderTests {
             (.anthropic, "https://api.anthropic.com/v1/messages"),
             (.gemini, "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"),
             (.openRouter, "https://openrouter.ai/api/v1/chat/completions"),
+            (.orcaRouter, "https://api.orcarouter.ai/v1/chat/completions"),
             (.openAICompatible, "https://api.openai.com/v1/chat/completions")
         ]
         for (provider, endpoint) in expected {
@@ -69,6 +70,7 @@ struct AIProviderTests {
             (.anthropic, "https://api.anthropic.com/v1/models?limit=1000"),
             (.gemini, "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000"),
             (.openRouter, "https://openrouter.ai/api/v1/models/user"),
+            (.orcaRouter, "https://api.orcarouter.ai/v1/models"),
             (.openAICompatible, "https://api.openai.com/v1/models")
         ]
         for (provider, endpoint) in expected {
@@ -394,7 +396,8 @@ struct AIProviderTests {
             ("mistralai/codestral-2501", .mistral), ("meta-llama/llama-3.3-70b", .meta),
             ("moonshotai/kimi-k2", .kimi), ("minimax/minimax-m1", .miniMax),
             ("perplexity/sonar-pro", .perplexity), ("z-ai/glm-4.5", .zai),
-            ("openrouter/auto", .openRouter), ("cohere/command-r", nil), ("o10", nil)
+            ("orcarouter/auto", .orcaRouter), ("openrouter/auto", .openRouter),
+            ("cohere/command-r", nil), ("o10", nil)
         ]
         for (model, brand) in expected {
             expect(
@@ -406,6 +409,9 @@ struct AIProviderTests {
         expect(
             AIBrand.resolve(provider: .openAICompatible, model: "deepseek-chat") == .deepSeek,
             "a compatible endpoint resolves the brand from the model id")
+        expect(
+            AIBrand.resolve(provider: .orcaRouter, model: "anthropic/claude-sonnet-4") == .claude,
+            "an OrcaRouter endpoint resolves the upstream brand from the prefixed model id")
     }
 
     static func codexProtocolFramesRoundTrip() {

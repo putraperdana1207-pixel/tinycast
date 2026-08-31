@@ -2,7 +2,7 @@ import Foundation
 
 /// The vendor behind a model, for the picker's row glyph: a template asset tinted like a symbol.
 enum AIBrand: String, CaseIterable, Sendable {
-    case openAI, claude, gemini, openRouter, x, deepSeek, qwen, mistral, meta, kimi, miniMax
+    case openAI, claude, gemini, openRouter, orcaRouter, x, deepSeek, qwen, mistral, meta, kimi, miniMax
     case perplexity, zai
 
     var assetName: String {
@@ -11,6 +11,7 @@ enum AIBrand: String, CaseIterable, Sendable {
         case .claude: return "AIBrandClaude"
         case .gemini: return "AIBrandGemini"
         case .openRouter: return "AIBrandOpenRouter"
+        case .orcaRouter: return "AIBrandOrcaRouter"
         case .x: return "AIBrandX"
         case .deepSeek: return "AIBrandDeepSeek"
         case .qwen: return "AIBrandQwen"
@@ -37,6 +38,7 @@ enum AIBrand: String, CaseIterable, Sendable {
         (.miniMax, ["minimax"]),
         (.perplexity, ["perplexity", "sonar"]),
         (.zai, ["z-ai", "zai", "zhipu", "glm"]),
+        (.orcaRouter, ["orcarouter"]),
         (.openRouter, ["openrouter"])
     ]
 
@@ -46,7 +48,7 @@ enum AIBrand: String, CaseIterable, Sendable {
         case .openAI: return .openAI
         case .anthropic: return .claude
         case .gemini: return .gemini
-        case .openRouter, .openAICompatible: return resolve(model: model)
+        case .openRouter, .orcaRouter, .openAICompatible: return resolve(model: model)
         }
     }
 
