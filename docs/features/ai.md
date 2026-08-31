@@ -106,6 +106,7 @@ named presets plus a custom OpenAI-compatible route:
 | Anthropic Claude | Anthropic Messages | `https://api.anthropic.com` |
 | Google Gemini | Gemini's OpenAI-compatible API | `https://generativelanguage.googleapis.com/v1beta/openai` |
 | OpenRouter | OpenAI-compatible | `https://openrouter.ai/api/v1` |
+| OrcaRouter | OpenAI-compatible | `https://api.orcarouter.ai/v1` |
 | OpenAI Compatible | OpenAI-compatible | user-editable |
 
 The base URL stays editable for every preset because gateways and organization proxies are legitimate
@@ -190,9 +191,10 @@ active label, glyph and disclosure chevron layered over `BarButton` — which is
 type filter is now, so the two header menus hover and open identically. Its menu is the palette's
 fourth `OpenMenu` case, `.topTrailing` like the type filter, and it opens on the selected model. Each
 row leads with the vendor's mark — `AIBrand` resolves it from a native connection's provider, or for
-OpenRouter and OpenAI-compatible endpoints from the model id (`anthropic/claude-…`, `deepseek-chat`,
-`o4-mini`). The marks are ~300 B–2 KB monochrome template SVGs in `Assets.xcassets` (`AIBrand*`),
-twelve from Simple Icons and Z.ai from `@lobehub/icons`, so they tint with the row like a symbol; an
+OpenRouter, OrcaRouter and OpenAI-compatible endpoints from the model id (`anthropic/claude-…`,
+`deepseek-chat`, `o4-mini`). The marks are ~300 B–2 KB monochrome template SVGs in `Assets.xcassets`
+(`AIBrand*`), twelve from Simple Icons, Z.ai from `@lobehub/icons` and the OrcaRouter mark traced
+from the router's own logo, so they tint with the row like a symbol; an
 unrecognised model keeps the generic sparkle. Provenance, the MIT notice and the trademark position
 are recorded in [`NOTICE.md`](../../NOTICE.md) — the CC0 on the Simple Icons project does not extend
 to the brands it depicts. The header's model switcher shows the selected model's mark the same way.
